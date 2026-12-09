@@ -5,17 +5,9 @@
 	import EventForm from '$lib/components/EventForm.svelte';
 	import PeriodForm from '$lib/components/PeriodForm.svelte';
 	import Timeline from '$lib/components/Timeline.svelte';
-	import TimelineControls from '$lib/components/TimelineControls.svelte';
 	import { timeline } from '$lib/state/timeline.svelte';
 	import { formatCustomDateShort } from '$lib/time';
 	import type { TimeConfig, TimelineData } from '$lib/types';
-
-	type ZoomControls = {
-		zoomIn: () => void;
-		zoomOut: () => void;
-		reset: () => void;
-		exportPng: () => void;
-	};
 
 	type MenuAction = {
 		icon: Component;
@@ -32,8 +24,7 @@
 		onEventSubmit,
 		onPeriodSubmit,
 		onEventDelete,
-		onPeriodDelete,
-		zoomRef = $bindable(null)
+		onPeriodDelete
 	}: {
 		data: TimelineData;
 		timeConfig: TimeConfig;
@@ -49,10 +40,9 @@
 		onPeriodSubmit: (data: { start: Date; end: Date; label: string; color: string }) => void;
 		onEventDelete: () => void;
 		onPeriodDelete: () => void;
-		zoomRef?: ZoomControls | null;
 	} = $props();
 
-	let view = $state<'canvas' | 'agenda'>('canvas');
+	let view = $state<'canvas' | 'list'>('canvas');
 	let editorDialog = $state<HTMLDialogElement | null>(null);
 	let editorKind = $state<'event' | 'period' | null>(null);
 
@@ -128,12 +118,12 @@
 
 <div class="flex min-h-0 flex-1 flex-col lg:hidden">
 	<header
-		class="relative z-20 flex items-center justify-between gap-4 border-b border-black/10 bg-white/55 px-3 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.75)] backdrop-blur-xl dark:border-white/10 dark:bg-zinc-950/55 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+		class="relative z-20 flex h-14 items-center justify-between gap-3 border-b border-black/10 bg-white/70 px-4 backdrop-blur-xl dark:border-white/10 dark:bg-zinc-950/70"
 	>
 		<div class="flex min-w-0 items-center gap-2">
 			<h1
 				contenteditable={editable}
-				class="-mx-1 max-w-[72vw] truncate rounded px-1 text-sm font-semibold tracking-tight outline-none focus:ring-1 focus:ring-indigo-500"
+				class="-mx-1 max-w-[72vw] truncate rounded px-1 text-sm font-medium outline-none focus:ring-1 focus:ring-indigo-500"
 				onblur={(event) => saveTitle(event.currentTarget)}
 				onkeydown={(event) => {
 					if (event.key === 'Enter') {
@@ -149,14 +139,14 @@
 		<DropdownMenu triggerLabel="" triggerIcon={Ellipsis} items={actions} />
 	</header>
 
-	<div class="border-b border-black/10 px-3 py-2 dark:border-white/10">
+	<div class="border-b border-black/10 px-4 py-2 dark:border-white/10">
 		<div
-			class="flex w-full items-center gap-0.5 rounded-md border border-black/10 bg-white/60 p-0.5 dark:border-white/10 dark:bg-white/5"
+			class="flex w-full items-center gap-0.5 rounded-lg border border-black/10 bg-white/60 p-0.5 dark:border-white/10 dark:bg-white/5"
 			role="group"
 			aria-label="Timeline view"
 		>
 			<button
-				class="inline-flex h-7 flex-1 items-center justify-center gap-1.5 rounded px-2 text-xs font-medium {view ===
+				class="inline-flex h-7 flex-1 items-center justify-center gap-1.5 rounded-md px-2 text-xs font-medium transition-colors duration-150 {view ===
 				'canvas'
 					? 'bg-white text-zinc-900 shadow-sm dark:bg-white/15 dark:text-white'
 					: 'text-zinc-500 dark:text-zinc-400'}"
@@ -166,64 +156,50 @@
 				Canvas
 			</button>
 			<button
-				class="inline-flex h-7 flex-1 items-center justify-center gap-1.5 rounded px-2 text-xs font-medium {view ===
-				'agenda'
+				class="inline-flex h-7 flex-1 items-center justify-center gap-1.5 rounded-md px-2 text-xs font-medium transition-colors duration-150 {view ===
+				'list'
 					? 'bg-white text-zinc-900 shadow-sm dark:bg-white/15 dark:text-white'
 					: 'text-zinc-500 dark:text-zinc-400'}"
-				aria-pressed={view === 'agenda'}
-				onclick={() => (view = 'agenda')}
+				aria-pressed={view === 'list'}
+				onclick={() => (view = 'list')}
 			>
-				Agenda
+				List
 			</button>
 		</div>
 	</div>
 
 	{#if view === 'canvas'}
-		<main class="min-h-0 flex-1 p-3">
+		<main class="min-h-0 flex-1 p-4">
 			<Timeline
 				{data}
 				{timeConfig}
 				onEventClick={openEventEditor}
 				onPeriodClick={openPeriodEditor}
-				bind:zoomRef
 			/>
 		</main>
-		<div class="flex justify-end border-t border-black/10 px-3 py-2 dark:border-white/10">
-			<TimelineControls
-				onZoomIn={() => zoomRef?.zoomIn()}
-				onZoomOut={() => zoomRef?.zoomOut()}
-				onReset={() => zoomRef?.reset()}
-			/>
-		</div>
 	{:else}
-		<main class="min-h-0 flex-1 overflow-y-auto p-3">
-			<div class="flex flex-col">
-				<section class="flex flex-col gap-1.5">
-					<div class="flex items-center justify-between gap-1 px-1">
-						<h2
-							class="text-[10px] font-bold tracking-[0.12em] text-zinc-500 uppercase dark:text-zinc-400"
-						>
-							Events
-						</h2>
+		<main class="min-h-0 flex-1 overflow-y-auto p-4">
+			<div class="flex flex-col gap-6">
+				<section class="flex flex-col gap-2">
+					<div class="flex items-center justify-between gap-1">
+						<h2 class="px-2 text-xs font-medium text-zinc-500 dark:text-zinc-400">Events</h2>
 						<button
 							onclick={addEvent}
-							class="ui-btn size-6 px-0"
+							class="ui-btn h-7 w-7 px-0"
 							title="Add event"
 							aria-label="Add event"
 						>
-							<Plus size={12} />
+							<Plus size={14} />
 						</button>
 					</div>
 
 					<div class="flex flex-col gap-0.5">
 						{#if data.events.length === 0}
-							<p class="py-3 text-center text-[11px] text-zinc-400 dark:text-zinc-500">
-								No events yet
-							</p>
+							<p class="py-2 text-center text-xs text-zinc-500 dark:text-zinc-400">No events yet</p>
 						{:else}
 							{#each data.events as event (event.id)}
 								<button
-									class="group flex items-center gap-2.5 rounded-md border border-transparent px-2 py-1.5 text-left transition-colors hover:border-black/10 hover:bg-white/70 dark:hover:border-white/10 dark:hover:bg-white/5"
+									class="group flex h-9 items-center gap-2 rounded-lg border border-transparent px-2 text-left transition-colors duration-150 hover:border-black/10 hover:bg-white/70 dark:hover:border-white/10 dark:hover:bg-white/5"
 									aria-label={`${event.label}, ${formatCustomDateShort(event.date, timeConfig)}`}
 									onclick={() => openEventEditor(event.id)}
 								>
@@ -232,8 +208,12 @@
 										style="background-color: {event.color}"
 									></span>
 									<span class="min-w-0 flex-1">
-										<strong class="block truncate text-xs font-medium">{event.label}</strong>
-										<small class="text-[10px] text-zinc-400 dark:text-zinc-500">
+										<strong class="block truncate text-[13px] leading-4 font-medium">
+											{event.label}
+										</strong>
+										<small
+											class="block truncate text-xs leading-4 text-zinc-500 dark:text-zinc-400"
+										>
 											{formatCustomDateShort(event.date, timeConfig)}
 										</small>
 									</span>
@@ -243,32 +223,28 @@
 					</div>
 				</section>
 
-				<section class="flex flex-col gap-1.5 border-t border-black/10 pt-3 dark:border-white/10">
-					<div class="flex items-center justify-between gap-1 px-1">
-						<h2
-							class="text-[10px] font-bold tracking-[0.12em] text-zinc-500 uppercase dark:text-zinc-400"
-						>
-							Periods
-						</h2>
+				<section class="flex flex-col gap-2 border-t border-black/10 pt-6 dark:border-white/10">
+					<div class="flex items-center justify-between gap-1">
+						<h2 class="px-2 text-xs font-medium text-zinc-500 dark:text-zinc-400">Periods</h2>
 						<button
 							onclick={addPeriod}
-							class="ui-btn size-6 px-0"
+							class="ui-btn h-7 w-7 px-0"
 							title="Add period"
 							aria-label="Add period"
 						>
-							<Plus size={12} />
+							<Plus size={14} />
 						</button>
 					</div>
 
-					<div class="flex flex-col gap-0.5 pb-12">
+					<div class="flex flex-col gap-0.5">
 						{#if data.periods.length === 0}
-							<p class="py-3 text-center text-[11px] text-zinc-400 dark:text-zinc-500">
+							<p class="py-2 text-center text-xs text-zinc-500 dark:text-zinc-400">
 								No periods yet
 							</p>
 						{:else}
 							{#each data.periods as period (period.id)}
 								<button
-									class="group flex items-center gap-2.5 rounded-md border border-transparent px-2 py-1.5 text-left transition-colors hover:border-black/10 hover:bg-white/70 dark:hover:border-white/10 dark:hover:bg-white/5"
+									class="group flex h-9 items-center gap-2 rounded-lg border border-transparent px-2 text-left transition-colors duration-150 hover:border-black/10 hover:bg-white/70 dark:hover:border-white/10 dark:hover:bg-white/5"
 									aria-label={`${period.label}, ${formatCustomDateShort(period.start, timeConfig)} to ${formatCustomDateShort(period.end, timeConfig)}`}
 									onclick={() => openPeriodEditor(period.id)}
 								>
@@ -277,8 +253,12 @@
 										style="background-color: {period.color}"
 									></span>
 									<span class="min-w-0 flex-1">
-										<strong class="block truncate text-xs font-medium">{period.label}</strong>
-										<small class="text-[10px] text-zinc-400 dark:text-zinc-500">
+										<strong class="block truncate text-[13px] leading-4 font-medium">
+											{period.label}
+										</strong>
+										<small
+											class="block truncate text-xs leading-4 text-zinc-500 dark:text-zinc-400"
+										>
 											{formatCustomDateShort(period.start, timeConfig)} to {formatCustomDateShort(
 												period.end,
 												timeConfig
@@ -302,7 +282,7 @@
 		event.preventDefault();
 		closeEditor();
 	}}
-	class="ui-panel fixed inset-x-0 bottom-0 m-0 max-h-[90dvh] w-full max-w-none overflow-y-auto rounded-t-lg rounded-b-none p-4 lg:hidden"
+	class="ui-panel fixed inset-x-0 bottom-0 m-0 max-h-[90dvh] w-full max-w-none overflow-y-auto rounded-t-2xl rounded-b-none p-5 lg:hidden"
 >
 	{#if editorKind === 'event'}
 		<EventForm

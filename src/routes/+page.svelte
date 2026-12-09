@@ -267,19 +267,19 @@
 <div class="flex h-dvh flex-col overflow-x-hidden text-zinc-900 dark:text-zinc-100">
 	{#if timeline.status === 'conflict' && timeline.conflictContent !== null}
 		<div
-			class="flex items-center justify-between gap-3 border-b border-amber-500/30 bg-amber-500/10 px-4 py-2 text-xs text-amber-800 backdrop-blur-xl dark:text-amber-200"
+			class="flex items-center justify-between gap-3 border-b border-amber-500/30 bg-amber-500/10 px-4 py-2 text-xs text-amber-800 dark:text-amber-200"
 		>
 			<span>This file changed in your vault while you were editing.</span>
 			<div class="flex gap-2">
 				<button
 					onclick={() => timeline.resolveConflict('reload')}
-					class="rounded border border-amber-500/30 bg-white/70 px-2 py-1 text-[11px] font-medium hover:bg-amber-500/15 dark:bg-white/5"
+					class="rounded border border-amber-500/30 bg-white/70 px-2 py-1 text-xs font-medium hover:bg-amber-500/15 dark:bg-white/5"
 				>
 					Reload file
 				</button>
 				<button
 					onclick={() => timeline.resolveConflict('keep')}
-					class="rounded bg-amber-600 px-2 py-1 text-[11px] font-medium text-white hover:bg-amber-500"
+					class="rounded bg-amber-600 px-2 py-1 text-xs font-medium text-white hover:bg-amber-500"
 				>
 					Keep mine
 				</button>
@@ -289,12 +289,12 @@
 
 	{#if timeline.status === 'save-error'}
 		<div
-			class="flex items-center justify-between gap-3 border-b border-red-500/30 bg-red-500/10 px-4 py-2 text-xs text-red-700 backdrop-blur-xl dark:text-red-300"
+			class="flex items-center justify-between gap-3 border-b border-red-500/30 bg-red-500/10 px-4 py-2 text-xs text-red-700 dark:text-red-300"
 		>
 			<span>{timeline.errorMessage}</span>
 			<button
 				onclick={() => timeline.retrySave()}
-				class="rounded border border-red-500/30 bg-white/70 px-2 py-1 text-[11px] font-medium hover:bg-red-500/15 dark:bg-white/5"
+				class="rounded border border-red-500/30 bg-white/70 px-2 py-1 text-xs font-medium hover:bg-red-500/15 dark:bg-white/5"
 			>
 				Retry
 			</button>
@@ -304,7 +304,7 @@
 	{#if timeline.status === 'load-error'}
 		<div class="flex flex-1 items-center justify-center p-8">
 			<div class="max-w-sm text-center">
-				<p class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+				<p class="text-sm font-medium text-zinc-900 dark:text-zinc-100">
 					Could not open this timeline
 				</p>
 				<p class="mt-1 text-xs text-zinc-500 dark:text-zinc-400">{timeline.errorMessage}</p>
@@ -349,7 +349,7 @@
 		/>
 	{/if}
 
-	<dialog bind:this={eventDialog} aria-labelledby="desktop-event-title" class="ui-panel w-80 p-4">
+	<dialog bind:this={eventDialog} aria-labelledby="desktop-event-title" class="ui-panel w-80 p-5">
 		<EventForm
 			idPrefix="desktop-event"
 			event={timeline.editingEvent}
@@ -369,7 +369,7 @@
 		/>
 	</dialog>
 
-	<dialog bind:this={periodDialog} aria-labelledby="desktop-period-title" class="ui-panel w-80 p-4">
+	<dialog bind:this={periodDialog} aria-labelledby="desktop-period-title" class="ui-panel w-80 p-5">
 		<PeriodForm
 			idPrefix="desktop-period"
 			period={timeline.editingPeriod}
@@ -391,7 +391,7 @@
 
 	<dialog
 		bind:this={timeConfigDialog}
-		class="ui-panel fixed inset-x-0 bottom-0 m-0 max-h-[90dvh] w-full max-w-none overflow-y-auto rounded-t-lg rounded-b-none p-4 lg:inset-0 lg:m-auto lg:max-h-[calc(100dvh-2rem)] lg:w-80 lg:max-w-[calc(100vw-2rem)] lg:rounded-lg"
+		class="ui-panel fixed inset-x-0 bottom-0 m-0 max-h-[90dvh] w-full max-w-none overflow-y-auto rounded-t-2xl rounded-b-none p-5 lg:inset-0 lg:m-auto lg:max-h-[calc(100dvh-2rem)] lg:w-80 lg:max-w-[calc(100vw-2rem)] lg:rounded-xl"
 	>
 		<TimeConfigForm
 			config={timeline.timeConfig}
@@ -402,7 +402,8 @@
 
 	<dialog
 		bind:this={pasteJsonDialog}
-		class="ui-panel fixed inset-x-0 bottom-0 m-0 max-h-[90dvh] w-full max-w-none overflow-y-auto rounded-t-lg rounded-b-none p-4 lg:inset-0 lg:m-auto lg:max-h-[calc(100dvh-2rem)] lg:w-96 lg:max-w-[calc(100vw-2rem)] lg:rounded-lg"
+		aria-labelledby="paste-json-title"
+		class="ui-panel fixed inset-x-0 bottom-0 m-0 max-h-[90dvh] w-full max-w-none overflow-y-auto rounded-t-2xl rounded-b-none p-5 lg:inset-0 lg:m-auto lg:max-h-[calc(100dvh-2rem)] lg:w-96 lg:max-w-[calc(100vw-2rem)] lg:rounded-xl"
 	>
 		<form
 			onsubmit={(e) => {
@@ -411,11 +412,13 @@
 			}}
 			class="flex flex-col gap-3"
 		>
-			<h3 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Import Timeline File</h3>
+			<h3 id="paste-json-title" class="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+				Paste JSON
+			</h3>
 			<textarea
 				bind:value={pasteJsonText}
 				class="ui-field h-40 resize-none font-mono text-xs"
-				placeholder="Paste your timeline JSON here..."
+				placeholder="Paste timeline JSON"
 			></textarea>
 			<div class="flex justify-end gap-2">
 				<button type="button" onclick={() => pasteJsonDialog?.close()} class="ui-btn">

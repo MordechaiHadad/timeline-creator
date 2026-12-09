@@ -37,6 +37,7 @@
 	const MAX_VIEWBOX_HEIGHT = 600;
 	const FONT_FAMILY =
 		"ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
+	const FONT_MONO = "ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace";
 
 	const palette = $derived(
 		theme.resolved === 'dark'
@@ -44,18 +45,14 @@
 					text: '#f3f3f6',
 					muted: '#a0a0ac',
 					axis: '#5c5c69',
-					dotRing: '#0a0a0d',
-					chip: 'rgba(255, 255, 255, 0.06)',
-					chipBorder: 'rgba(255, 255, 255, 0.1)',
+					dotRing: '#0f0f13',
 					background: '#0f0f13'
 				}
 			: {
 					text: '#17171b',
 					muted: '#6d6d78',
 					axis: '#b6b7c0',
-					dotRing: '#ffffff',
-					chip: 'rgba(255, 255, 255, 0.72)',
-					chipBorder: 'rgba(18, 18, 24, 0.1)',
+					dotRing: '#f7f7fa',
 					background: '#f7f7fa'
 				}
 	);
@@ -268,9 +265,9 @@
 				.attr('y', y)
 				.attr('width', Math.max(barWidth, 2))
 				.attr('height', PERIOD_HEIGHT)
-				.attr('rx', 5)
+				.attr('rx', 6)
 				.attr('fill', period.color)
-				.attr('fill-opacity', 0.14)
+				.attr('fill-opacity', 0.12)
 				.attr('stroke', period.color)
 				.attr('stroke-opacity', 0.5)
 				.attr('stroke-width', 1)
@@ -285,21 +282,21 @@
 					.attr('x', centerX)
 					.attr('y', y + 13)
 					.attr('text-anchor', 'middle')
-					.attr('fill', period.color)
+					.attr('fill', colors.text)
 					.attr('font-size', '11px')
-					.attr('font-weight', '600')
+					.attr('font-weight', '500')
 					.text(period.label);
 			}
 
-			if (barWidth > range.length * 4.8 + 12) {
+			if (barWidth > range.length * 6 + 12) {
 				group
 					.append('text')
 					.attr('x', centerX)
 					.attr('y', y + 26)
 					.attr('text-anchor', 'middle')
-					.attr('fill', period.color)
-					.attr('fill-opacity', 0.75)
-					.attr('font-size', '9px')
+					.attr('fill', colors.muted)
+					.attr('font-family', FONT_MONO)
+					.attr('font-size', '10px')
 					.text(range);
 			}
 		});
@@ -321,8 +318,9 @@
 		axisGroup
 			.selectAll('.tick text')
 			.attr('fill', colors.muted)
+			.attr('font-family', FONT_MONO)
 			.attr('font-size', '11px')
-			.attr('font-weight', '600')
+			.attr('font-weight', '500')
 			.attr('dy', '0.25em');
 
 		const eventGroup = g.append('g').attr('class', 'events');
@@ -356,7 +354,7 @@
 			eg.append('circle')
 				.attr('cx', MARGIN.left + x)
 				.attr('cy', eventY)
-				.attr('r', 5.5)
+				.attr('r', 4.5)
 				.attr('fill', event.color)
 				.attr('stroke', colors.dotRing)
 				.attr('stroke-width', 2);
@@ -367,8 +365,10 @@
 				.attr('width', bannerWidth)
 				.attr('height', BANNER_HEIGHT)
 				.attr('rx', 4)
-				.attr('fill', colors.chip)
-				.attr('stroke', colors.chipBorder)
+				.attr('fill', event.color)
+				.attr('fill-opacity', 0.12)
+				.attr('stroke', event.color)
+				.attr('stroke-opacity', 0.5)
 				.attr('stroke-width', 1)
 				.append('title')
 				.text(`${event.label}, ${dateText}`);
@@ -387,7 +387,8 @@
 				.attr('y', bannerY + 27)
 				.attr('text-anchor', 'middle')
 				.attr('fill', colors.muted)
-				.attr('font-size', '9px')
+				.attr('font-family', FONT_MONO)
+				.attr('font-size', '10px')
 				.text(dateText);
 		});
 	}
@@ -435,7 +436,7 @@
 
 <div
 	bind:this={containerEl}
-	class="h-full w-full overflow-x-auto overflow-y-hidden rounded-lg border border-black/10 bg-white/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_18px_50px_rgba(20,20,30,0.08)] backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.04] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_24px_60px_rgba(0,0,0,0.4)]"
+	class="h-full w-full overflow-x-auto overflow-y-hidden rounded-xl border border-black/10 bg-white/60 shadow-[0_8px_24px_rgba(0,0,0,0.06)] backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.04] dark:shadow-[0_16px_40px_rgba(0,0,0,0.4)]"
 >
 	<svg
 		bind:this={svgEl}

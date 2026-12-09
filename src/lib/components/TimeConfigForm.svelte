@@ -43,7 +43,7 @@
 </script>
 
 <form onsubmit={handleSubmit} class="flex flex-col gap-3">
-	<h3 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Time Configuration</h3>
+	<h3 class="text-sm font-medium text-zinc-900 dark:text-zinc-100">Time Configuration</h3>
 
 	<div class="flex flex-col gap-1">
 		<label for="tc-name" class="text-xs font-medium text-zinc-600 dark:text-zinc-400">
@@ -64,7 +64,7 @@
 			Epoch (real year = custom year 0)
 		</label>
 		<input id="tc-epoch" type="number" bind:value={epoch} required class="ui-field" />
-		<p class="text-[10px] text-zinc-400 dark:text-zinc-500">
+		<p class="text-xs text-zinc-500 dark:text-zinc-400">
 			The real-world year that corresponds to year 0 in your calendar
 		</p>
 	</div>
@@ -82,7 +82,7 @@
 			required
 			class="ui-field"
 		/>
-		<p class="text-[10px] text-zinc-400 dark:text-zinc-500">
+		<p class="text-xs text-zinc-500 dark:text-zinc-400">
 			How many real years pass per 1 year in your calendar (1 = same speed)
 		</p>
 	</div>
@@ -109,7 +109,7 @@
 				Year + Month + Day
 			</button>
 		</div>
-		<p class="text-[10px] text-zinc-400 dark:text-zinc-500">
+		<p class="text-xs text-zinc-500 dark:text-zinc-400">
 			{precision === 'year'
 				? 'Dates will only use years (e.g. 5000). Months and days are ignored.'
 				: 'Dates use full precision (e.g. 5000-03-15).'}
@@ -117,18 +117,16 @@
 	</div>
 
 	<div
-		class="rounded-md border border-black/10 bg-black/5 p-2 dark:border-white/10 dark:bg-white/5"
+		class="rounded-lg border border-black/10 bg-black/5 p-2 dark:border-white/10 dark:bg-white/5"
 	>
-		<p
-			class="mb-1 text-[10px] font-medium tracking-wider text-zinc-500 uppercase dark:text-zinc-400"
-		>
-			Preview
-		</p>
+		<p class="mb-1 px-1 text-xs font-medium text-zinc-500 dark:text-zinc-400">Preview</p>
 		<div class="flex flex-col gap-0.5">
 			{#each preview as row (row.label)}
-				<div class="flex justify-between text-[11px]">
+				<div class="flex justify-between px-1 text-xs">
 					<span class="text-zinc-600 dark:text-zinc-400">{row.label}</span>
-					<span class="font-mono text-zinc-900 dark:text-zinc-100">= year {row.real}</span>
+					<span class="font-mono text-zinc-900 tabular-nums dark:text-zinc-100"
+						>= year {row.real}</span
+					>
 				</div>
 			{/each}
 		</div>

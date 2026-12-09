@@ -4,21 +4,23 @@
 
 :root {
 	color-scheme: light;
+	--focus-ring: #4f46e5;
 }
 
 .dark {
 	color-scheme: dark;
+	--focus-ring: #818cf8;
 }
 
 body {
 	min-height: 100vh;
-	background: radial-gradient(1000px 520px at 50% -24%, #ffffff, transparent 70%), #e9eaee;
+	background: radial-gradient(900px 480px at 50% -18%, #ffffff, transparent 68%), #e8eaee;
 	color: #17171b;
 }
 
 .dark body {
 	background:
-		radial-gradient(1000px 520px at 50% -24%, rgb(255 255 255 / 0.05), transparent 70%), #0a0a0d;
+		radial-gradient(900px 480px at 50% -18%, rgb(255 255 255 / 0.04), transparent 68%), #0a0a0d;
 	color: #f3f3f6;
 }
 
@@ -26,33 +28,36 @@ button {
 	cursor: pointer;
 }
 
+button:focus-visible,
+[role='button']:focus-visible,
+a:focus-visible {
+	outline: 2px solid var(--focus-ring);
+	outline-offset: 2px;
+}
+
 dialog {
 	margin: auto;
 }
 
 dialog::backdrop {
-	background: rgb(0 0 0 / 0.35);
-	backdrop-filter: blur(6px);
+	background: rgb(0 0 0 / 0.4);
+	backdrop-filter: blur(4px);
 }
 
 @layer components {
 	.ui-btn {
-		@apply inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-md border border-black/10 bg-white/60 px-2 text-xs font-medium text-zinc-600 transition-colors hover:bg-white hover:text-zinc-900 dark:border-white/10 dark:bg-white/5 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-zinc-100;
+		@apply inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-black/10 bg-white/60 px-2.5 text-xs font-medium text-zinc-600 transition-colors duration-150 hover:bg-white hover:text-zinc-900 dark:border-white/10 dark:bg-white/5 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-zinc-100;
 	}
 
 	.ui-btn-primary {
-		@apply inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-md border border-transparent bg-indigo-600 px-2 text-xs font-medium text-white transition-colors hover:bg-indigo-500;
+		@apply inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-transparent bg-indigo-600 px-2.5 text-xs font-medium text-white transition-colors duration-150 hover:bg-indigo-700;
 	}
 
 	.ui-field {
-		@apply w-full rounded-md border border-black/10 bg-white/70 px-3 py-1.5 text-sm text-zinc-900 outline-none placeholder:text-zinc-400 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 dark:border-white/10 dark:bg-white/5 dark:text-zinc-100 dark:placeholder:text-zinc-500;
+		@apply w-full rounded-lg border border-black/10 bg-white/70 px-3 py-1.5 text-sm text-zinc-900 outline-none placeholder:text-zinc-400 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 dark:border-white/10 dark:bg-white/5 dark:text-zinc-100 dark:placeholder:text-zinc-500;
 	}
 
 	.ui-panel {
-		@apply rounded-lg border border-black/10 bg-white/80 shadow-[0_24px_60px_rgba(20,20,30,0.18)] backdrop-blur-xl dark:border-white/10 dark:bg-zinc-900/90 dark:shadow-[0_24px_60px_rgba(0,0,0,0.55)];
-	}
-
-	.ui-pill {
-		@apply rounded-md border border-black/10 bg-black/5 px-1.5 py-0.5 text-[10px] font-medium text-zinc-500 dark:border-white/10 dark:bg-white/5 dark:text-zinc-400;
+		@apply rounded-xl border border-black/10 bg-white/80 shadow-[0_16px_40px_rgba(0,0,0,0.16)] backdrop-blur-xl dark:border-white/10 dark:bg-zinc-900/90 dark:shadow-[0_16px_40px_rgba(0,0,0,0.5)];
 	}
 }

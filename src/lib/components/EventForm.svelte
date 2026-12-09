@@ -53,7 +53,7 @@
 </script>
 
 <form onsubmit={handleSubmit} class="flex flex-col gap-3">
-	<h3 id={`${idPrefix}-title`} class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+	<h3 id={`${idPrefix}-title`} class="text-sm font-medium text-zinc-900 dark:text-zinc-100">
 		{event ? 'Edit Event' : 'Add Event'}
 	</h3>
 
@@ -69,7 +69,7 @@
 			placeholder={timeConfig.precision === 'year' ? 'e.g. 5000' : 'e.g. 5000-03-15'}
 			class="ui-field"
 		/>
-		<p class="text-[10px] text-zinc-400 dark:text-zinc-500">
+		<p class="text-xs text-zinc-500 dark:text-zinc-400">
 			Real date: {realDatePreview}
 		</p>
 	</div>
@@ -112,7 +112,7 @@
 				bind:value={color}
 				class="h-8 w-8 cursor-pointer rounded border border-black/10 dark:border-white/10"
 			/>
-			<span class="text-xs text-zinc-500 dark:text-zinc-400">{color}</span>
+			<span class="font-mono text-xs text-zinc-500 tabular-nums dark:text-zinc-400">{color}</span>
 		</div>
 	</div>
 

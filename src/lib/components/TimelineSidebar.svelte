@@ -36,42 +36,39 @@
 </script>
 
 <aside
-	class="flex h-full shrink-0 flex-col gap-3 overflow-hidden border-r border-black/10 bg-white/40 p-2.5 backdrop-blur-xl transition-[width] duration-300 dark:border-white/10 dark:bg-white/[0.03] {collapsed
+	class="flex h-full shrink-0 flex-col gap-6 overflow-y-auto border-r border-black/10 bg-white/40 p-4 backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.03] {collapsed
 		? 'w-16'
 		: 'w-64'}"
 	aria-label="Events and periods"
 >
-	<section class="flex min-h-0 flex-1 flex-col gap-1.5">
-		<div class="flex items-center gap-1 px-1 {collapsed ? 'justify-center' : 'justify-between'}">
+	<section class="flex flex-col gap-2">
+		<div class="flex items-center gap-2 {collapsed ? 'justify-center' : 'justify-between'}">
 			{#if !collapsed}
-				<h2
-					class="text-[10px] font-bold tracking-[0.12em] text-zinc-500 uppercase dark:text-zinc-400"
-				>
-					Events
-				</h2>
+				<h2 class="px-2 text-xs font-medium text-zinc-500 dark:text-zinc-400">Events</h2>
 			{/if}
 			<button
 				onclick={() => {
 					timeline.setEditingEvent(null);
 					onAddEvent();
 				}}
-				class="ui-btn size-6 px-0"
+				class="ui-btn {collapsed ? 'h-7 w-7 px-0' : 'h-7 px-2'}"
 				title="Add event"
 				aria-label="Add event"
 			>
-				<Plus size={12} />
+				<Plus size={14} />
+				{#if !collapsed}Add{/if}
 			</button>
 		</div>
 
-		<div class="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto">
+		<div class="flex flex-col gap-0.5">
 			{#if data.events.length === 0}
 				{#if !collapsed}
-					<p class="py-3 text-center text-[11px] text-zinc-400 dark:text-zinc-500">No events yet</p>
+					<p class="py-2 text-center text-xs text-zinc-500 dark:text-zinc-400">No events yet</p>
 				{/if}
 			{:else}
 				{#each data.events as event (event.id)}
 					<div
-						class="group flex cursor-pointer items-center gap-2.5 rounded-md border border-transparent py-1.5 transition-colors hover:border-black/10 hover:bg-white/70 dark:hover:border-white/10 dark:hover:bg-white/5 {collapsed
+						class="group flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-transparent transition-colors duration-150 hover:border-black/10 hover:bg-white/70 dark:hover:border-white/10 dark:hover:bg-white/5 {collapsed
 							? 'justify-center px-1'
 							: 'px-2'}"
 						onclick={() => handleEditEvent(event.id)}
@@ -87,10 +84,12 @@
 						></span>
 						{#if !collapsed}
 							<div class="min-w-0 flex-1">
-								<p class="truncate text-xs font-medium text-zinc-900 dark:text-zinc-100">
+								<p
+									class="truncate text-[13px] leading-4 font-medium text-zinc-900 dark:text-zinc-100"
+								>
 									{event.label}
 								</p>
-								<p class="text-[10px] text-zinc-400 dark:text-zinc-500">
+								<p class="truncate text-xs leading-4 text-zinc-500 dark:text-zinc-400">
 									{formatCustomDateShort(event.date, timeConfig)}
 								</p>
 							</div>
@@ -99,11 +98,11 @@
 									e.stopPropagation();
 									timeline.deleteEvent(event.id);
 								}}
-								class="shrink-0 rounded p-0.5 text-zinc-400 opacity-0 transition-colors group-hover:opacity-100 hover:text-red-500 focus-visible:opacity-100"
+								class="grid size-6 shrink-0 place-items-center rounded text-zinc-400 opacity-0 transition-colors duration-150 group-hover:opacity-100 hover:text-red-500 focus-visible:opacity-100"
 								title="Delete event"
 								aria-label={`Delete ${event.label}`}
 							>
-								<X size={12} />
+								<X size={14} />
 							</button>
 						{/if}
 					</div>
@@ -112,41 +111,34 @@
 		</div>
 	</section>
 
-	<section
-		class="flex min-h-0 flex-1 flex-col gap-1.5 border-t border-black/10 pt-3 dark:border-white/10"
-	>
-		<div class="flex items-center gap-1 px-1 {collapsed ? 'justify-center' : 'justify-between'}">
+	<section class="flex flex-col gap-2 border-t border-black/10 pt-6 dark:border-white/10">
+		<div class="flex items-center gap-2 {collapsed ? 'justify-center' : 'justify-between'}">
 			{#if !collapsed}
-				<h2
-					class="text-[10px] font-bold tracking-[0.12em] text-zinc-500 uppercase dark:text-zinc-400"
-				>
-					Periods
-				</h2>
+				<h2 class="px-2 text-xs font-medium text-zinc-500 dark:text-zinc-400">Periods</h2>
 			{/if}
 			<button
 				onclick={() => {
 					timeline.setEditingPeriod(null);
 					onAddPeriod();
 				}}
-				class="ui-btn size-6 px-0"
+				class="ui-btn {collapsed ? 'h-7 w-7 px-0' : 'h-7 px-2'}"
 				title="Add period"
 				aria-label="Add period"
 			>
-				<Plus size={12} />
+				<Plus size={14} />
+				{#if !collapsed}Add{/if}
 			</button>
 		</div>
 
-		<div class="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto">
+		<div class="flex flex-col gap-0.5">
 			{#if data.periods.length === 0}
 				{#if !collapsed}
-					<p class="py-3 text-center text-[11px] text-zinc-400 dark:text-zinc-500">
-						No periods yet
-					</p>
+					<p class="py-2 text-center text-xs text-zinc-500 dark:text-zinc-400">No periods yet</p>
 				{/if}
 			{:else}
 				{#each data.periods as period (period.id)}
 					<div
-						class="group flex cursor-pointer items-center gap-2.5 rounded-md border border-transparent py-1.5 transition-colors hover:border-black/10 hover:bg-white/70 dark:hover:border-white/10 dark:hover:bg-white/5 {collapsed
+						class="group flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-transparent transition-colors duration-150 hover:border-black/10 hover:bg-white/70 dark:hover:border-white/10 dark:hover:bg-white/5 {collapsed
 							? 'justify-center px-1'
 							: 'px-2'}"
 						onclick={() => handleEditPeriod(period.id)}
@@ -162,10 +154,12 @@
 						></span>
 						{#if !collapsed}
 							<div class="min-w-0 flex-1">
-								<p class="truncate text-xs font-medium text-zinc-900 dark:text-zinc-100">
+								<p
+									class="truncate text-[13px] leading-4 font-medium text-zinc-900 dark:text-zinc-100"
+								>
 									{period.label}
 								</p>
-								<p class="text-[10px] text-zinc-400 dark:text-zinc-500">
+								<p class="truncate text-xs leading-4 text-zinc-500 dark:text-zinc-400">
 									{formatCustomDateShort(period.start, timeConfig)} to {formatCustomDateShort(
 										period.end,
 										timeConfig
@@ -177,11 +171,11 @@
 									e.stopPropagation();
 									timeline.deletePeriod(period.id);
 								}}
-								class="shrink-0 rounded p-0.5 text-zinc-400 opacity-0 transition-colors group-hover:opacity-100 hover:text-red-500 focus-visible:opacity-100"
+								class="grid size-6 shrink-0 place-items-center rounded text-zinc-400 opacity-0 transition-colors duration-150 group-hover:opacity-100 hover:text-red-500 focus-visible:opacity-100"
 								title="Delete period"
 								aria-label={`Delete ${period.label}`}
 							>
-								<X size={12} />
+								<X size={14} />
 							</button>
 						{/if}
 					</div>

@@ -10,7 +10,8 @@
 		Moon,
 		Monitor,
 		PanelLeftClose,
-		PanelLeftOpen
+		PanelLeftOpen,
+		Ellipsis
 	} from '@lucide/svelte';
 	import DropdownMenu from '$lib/components/DropdownMenu.svelte';
 	import Timeline from '$lib/components/Timeline.svelte';
@@ -83,12 +84,12 @@
 
 <div class="hidden min-h-0 flex-1 flex-col lg:flex">
 	<header
-		class="relative z-20 flex items-center justify-between gap-3 border-b border-black/10 bg-white/55 px-4 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.75)] dark:border-white/10 dark:bg-zinc-950/55 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+		class="relative z-20 flex h-14 items-center justify-between gap-3 border-b border-black/10 bg-white/70 px-4 backdrop-blur-xl dark:border-white/10 dark:bg-zinc-950/70"
 	>
-		<div class="flex min-w-0 items-center gap-2.5">
+		<div class="flex min-w-0 items-center gap-3">
 			<h1
 				contenteditable={editable}
-				class="-mx-1 max-w-[42vw] truncate rounded px-1 text-sm font-semibold tracking-tight text-zinc-900 outline-none focus:ring-1 focus:ring-indigo-500 dark:text-zinc-100"
+				class="-mx-1 max-w-[42vw] truncate rounded px-1 text-sm font-medium text-zinc-900 outline-none focus:ring-1 focus:ring-indigo-500 dark:text-zinc-100"
 				onblur={(event) => saveTitle(event.currentTarget)}
 				onkeydown={(event) => {
 					if (event.key === 'Enter') {
@@ -99,7 +100,7 @@
 			>
 				{data.title}
 			</h1>
-			<span class="ui-pill shrink-0">
+			<span class="shrink-0 font-mono text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
 				{data.events.length} events, {data.periods.length} periods
 			</span>
 		</div>
@@ -110,7 +111,6 @@
 				onZoomOut={() => zoomRef?.zoomOut()}
 				onReset={() => zoomRef?.reset()}
 			/>
-			<span class="mx-0.5 h-5 w-px bg-black/10 dark:bg-white/10"></span>
 			<DropdownMenu
 				triggerLabel="Export"
 				triggerIcon={Download}
@@ -122,36 +122,19 @@
 							{ icon: Download, label: 'Timeline File', onclick: onExportJsonToFile }
 						]}
 			/>
-			{#if !embedded}
-				<DropdownMenu
-					triggerLabel="Import"
-					triggerIcon={Upload}
-					items={[
-						{ icon: Upload, label: 'Timeline File', onclick: onImportJsonFromFile },
-						{ icon: ClipboardPaste, label: 'Paste JSON', onclick: onImportJsonFromPaste }
-					]}
-				/>
-			{/if}
 			<button onclick={onSettings} class="ui-btn" title="Time settings">
 				<Settings size={14} />
 				{timeConfig.name}
 			</button>
-			{#if !embedded}
-				<button onclick={onNewTimeline} class="ui-btn" title="New timeline">
-					<FilePlus size={14} />
-					New
-				</button>
-			{/if}
-			<span class="mx-0.5 h-5 w-px bg-black/10 dark:bg-white/10"></span>
 			<div
-				class="flex items-center gap-0.5 rounded-md border border-black/10 bg-white/60 p-0.5 dark:border-white/10 dark:bg-white/5"
+				class="flex items-center gap-0.5 rounded-lg border border-black/10 bg-white/60 p-0.5 dark:border-white/10 dark:bg-white/5"
 				role="group"
 				aria-label="Theme"
 			>
 				{#each themeOptions as option (option.mode)}
 					<button
 						onclick={() => theme.set(option.mode)}
-						class="grid size-6 place-items-center rounded transition-colors {theme.mode ===
+						class="grid size-7 place-items-center rounded-md transition-colors duration-150 {theme.mode ===
 						option.mode
 							? 'bg-white text-zinc-900 shadow-sm dark:bg-white/15 dark:text-white'
 							: 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'}"
@@ -159,10 +142,31 @@
 						aria-label={option.label}
 						aria-pressed={theme.mode === option.mode}
 					>
-						<option.icon size={13} />
+						<option.icon size={14} />
 					</button>
 				{/each}
 			</div>
+			{#if !embedded}
+				<DropdownMenu
+					triggerLabel=""
+					triggerIcon={Ellipsis}
+					items={[
+						{ icon: FilePlus, label: 'New timeline', onclick: onNewTimeline, section: 'Timeline' },
+						{
+							icon: Upload,
+							label: 'Timeline File',
+							onclick: onImportJsonFromFile,
+							section: 'Import'
+						},
+						{
+							icon: ClipboardPaste,
+							label: 'Paste JSON',
+							onclick: onImportJsonFromPaste,
+							section: 'Import'
+						}
+					]}
+				/>
+			{/if}
 			<button
 				onclick={onToggleSidebar}
 				class="ui-btn px-2"
@@ -171,9 +175,9 @@
 				aria-expanded={!sidebarCollapsed}
 			>
 				{#if sidebarCollapsed}
-					<PanelLeftOpen size={15} />
+					<PanelLeftOpen size={16} />
 				{:else}
-					<PanelLeftClose size={15} />
+					<PanelLeftClose size={16} />
 				{/if}
 			</button>
 		</div>
@@ -182,7 +186,7 @@
 	<div class="flex min-h-0 flex-1">
 		<TimelineSidebar {data} {timeConfig} collapsed={sidebarCollapsed} {onAddEvent} {onAddPeriod} />
 
-		<main class="min-w-0 flex-1 p-3">
+		<main class="min-w-0 flex-1 p-4">
 			<Timeline {data} {timeConfig} {onEventClick} {onPeriodClick} bind:zoomRef />
 		</main>
 	</div>
